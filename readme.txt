@@ -4,7 +4,7 @@ Tags: security, seo, audit, maintenance, ai
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -121,6 +121,10 @@ Under Settings, Nomad Site Audit, click Disconnect next to the app, or Disconnec
 3. Connected apps and the audit activity log.
 
 == Changelog ==
+
+= 1.2.1 =
+
+* Added a link to leave a WordPress.org review from the Plugins screen and the audit dashboard.
 
 = 1.2.0 =
 * Added audit history with pinned baselines and finding comparisons.

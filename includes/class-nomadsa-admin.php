@@ -9,16 +9,26 @@ defined( 'ABSPATH' ) || exit;
  */
 class NomadSA_Admin {
 
+	const REVIEW_URL = 'https://wordpress.org/support/plugin/nomad-site-audit/reviews/#new-post';
+
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
 		add_action( 'admin_post_nomadsa_save', array( __CLASS__, 'save' ) );
 		add_action( 'admin_post_nomadsa_revoke', array( __CLASS__, 'revoke' ) );
 		add_action( 'admin_post_nomadsa_open_window', array( __CLASS__, 'open_window' ) );
 		add_action( 'admin_post_nomadsa_test_discovery', array( __CLASS__, 'test_discovery' ) );
-		add_filter( 'plugin_action_links_' . plugin_basename( NOMADSA_FILE ), function ( $links ) {
+		$plugin = plugin_basename( NOMADSA_FILE );
+		add_filter( 'plugin_action_links_' . $plugin, function ( $links ) {
 			array_unshift( $links, '<a href="' . esc_url( admin_url( 'options-general.php?page=nomad-site-audit' ) ) . '">Settings</a>' );
 			return $links;
 		} );
+		add_filter( 'plugin_action_links_' . $plugin, array( __CLASS__, 'add_review_link' ) );
+		add_filter( 'network_admin_plugin_action_links_' . $plugin, array( __CLASS__, 'add_review_link' ) );
+	}
+
+	public static function add_review_link( $links ) {
+		$links['nomadsa-review'] = '<a href="' . esc_url( self::REVIEW_URL ) . '">' . esc_html__( 'Leave a review', 'nomad-site-audit' ) . '</a>';
+		return $links;
 	}
 
 	public static function menu() {
