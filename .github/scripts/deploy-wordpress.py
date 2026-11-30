@@ -1,5 +1,6 @@
 """Publish the Git release tree to the WordPress.org SVN repository."""
 
+import argparse
 import mimetypes
 import os
 import re
@@ -118,6 +119,16 @@ def publish(repository, password, work):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Validate the release package without SVN.")
+    args = parser.parse_args()
+
+    if args.check:
+        with TemporaryDirectory(prefix="nomadsa-check-") as path:
+            _, version = export_plugin(Path(path))
+            print(f"WordPress.org release package {version} passed version and PHP syntax checks.")
+        return
+
     repository = os.environ.get("WORDPRESS_SVN_URL", SVN_URL)
     if repository != SVN_URL and not repository.startswith("file:///"):
         raise SystemExit("The SVN URL must be the plugin repository or a local file URL for testing.")
