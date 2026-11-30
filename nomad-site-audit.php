@@ -3,7 +3,7 @@
  * Plugin Name:       Nomad Site Audit
  * Plugin URI:        https://github.com/costibotez/nomad-site-audit
  * Description:       Audit WordPress, track findings and performance, and connect to Codex or Claude for read-only audits.
- * Version:           1.2.0
+ * Version:           1.2.1
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Costin Botez
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'NOMADSA_VERSION', '1.2.0' );
+define( 'NOMADSA_VERSION', '1.2.1' );
 define( 'NOMADSA_FILE', __FILE__ );
 define( 'NOMADSA_DIR', plugin_dir_path( __FILE__ ) );
 

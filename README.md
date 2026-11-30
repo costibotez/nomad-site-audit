@@ -11,7 +11,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/WordPress-6.2%2B-21759b?logo=wordpress&logoColor=white" alt="WordPress 6.2+" />
   <img src="https://img.shields.io/badge/PHP-7.4%2B-777bb4?logo=php&logoColor=white" alt="PHP 7.4+" />
-  <img src="https://img.shields.io/badge/Version-1.2.0-d97706" alt="Version 1.2.0" />
+  <img src="https://img.shields.io/badge/Version-1.2.1-d97706" alt="Version 1.2.1" />
   <img src="https://img.shields.io/badge/Model%20Context%20Protocol-2025--11--25-6d28d9" alt="Model Context Protocol 2025-11-25" />
   <img src="https://img.shields.io/badge/License-GPL--2.0--or--later-0f766e" alt="License GPL-2.0-or-later" />
 </p>

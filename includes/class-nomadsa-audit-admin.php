@@ -235,7 +235,10 @@ class NomadSA_Audit_Admin {
 		?>
 		<div class="wrap nomadsa-audit">
 			<h1>Nomad Site Audit</h1>
-			<p><a href="<?php echo esc_url( admin_url( 'options-general.php?page=nomad-site-audit' ) ); ?>"><?php esc_html_e( 'Connector settings', 'nomad-site-audit' ); ?></a></p>
+			<p class="nomadsa-actions">
+				<a href="<?php echo esc_url( admin_url( 'options-general.php?page=nomad-site-audit' ) ); ?>"><?php esc_html_e( 'Connector settings', 'nomad-site-audit' ); ?></a>
+				<a href="<?php echo esc_url( NomadSA_Admin::REVIEW_URL ); ?>"><?php esc_html_e( 'Leave a review', 'nomad-site-audit' ); ?></a>
+			</p>
 			<?php if ( $notice ) : ?>
 				<div class="notice <?php echo $notice['error'] ? 'notice-warning' : 'notice-success'; ?>"><p><?php echo esc_html( $notice['message'] ); ?></p></div>
 			<?php endif; ?>
