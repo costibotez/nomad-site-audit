@@ -1,0 +1,82 @@
+name: WordPress compatibility
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  compatibility:
+    name: WordPress ${{ matrix.label }} on PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: ${{ matrix.wordpress == 'nightly' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: minimum (6.2)
+            wordpress: '6.2'
+            php: '7.4'
+          - label: latest
+            wordpress: latest
+            php: '8.1'
+          - label: latest
+            wordpress: latest
+            php: '8.4'
+          - label: nightly
+            wordpress: nightly
+            php: '8.4'
+    services:
+      database:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: wordpress-ci-root
+          MARIADB_DATABASE: wordpress
+          MARIADB_USER: wordpress
+          MARIADB_PASSWORD: wordpress-ci
+        ports:
+          - 3306/tcp
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - name: Check out the pull request
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up PHP and WP-CLI
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mysqli
+          tools: wp-cli:2.12.0
+          coverage: none
+
+      - name: Install WordPress and activate the packaged plugin
+        shell: bash
+        env:
+          WORDPRESS_VERSION: ${{ matrix.wordpress }}
+          DATABASE_PORT: ${{ job.services.database.ports['3306'] }}
+        run: |
+          wp_path="$RUNNER_TEMP/wordpress"
+          wp --path="$wp_path" core download --version="$WORDPRESS_VERSION"
+          wp --path="$wp_path" config create --dbname=wordpress --dbuser=wordpress \
+            --dbpass=wordpress-ci --dbhost="127.0.0.1:$DATABASE_PORT"
+          wp --path="$wp_path" core install --url=http://wordpress.test --title="Compatibility test" \
+            --admin_user=ci-admin --admin_password=wordpress-ci-admin \
+            --admin_email=admin@example.test --skip-email
+
+          plugin_path="$wp_path/wp-content/plugins/nomad-site-audit"
+          mkdir -p "$plugin_path"
+          git archive --format=tar HEAD | tar -xf - -C "$plugin_path"
+          find "$plugin_path" -type f -name '*.php' -print0 | xargs -0 -n 1 php -l
+          wp --path="$wp_path" plugin activate nomad-site-audit
+
+      - name: Verify the plugin schema and audit tools
+        run: wp --path="$RUNNER_TEMP/wordpress" eval-file .github/scripts/test-wordpress.php
